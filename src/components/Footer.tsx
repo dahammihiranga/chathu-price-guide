@@ -3,6 +3,7 @@ import { ArrowUpRight, ArrowUp, MessageCircle } from "lucide-react";
 import { FaFacebookF, FaInstagram, FaTiktok } from "react-icons/fa6";
 
 import { siteConfig, getWhatsAppUrl } from "@/data/site";
+import Image from "next/image";
 
 const quickLinks = [
   { name: "About Us", href: "#about" },
@@ -40,14 +41,14 @@ export default function Footer() {
         <div className="grid grid-cols-1 gap-14 md:grid-cols-2 lg:grid-cols-[1.5fr_1fr_1fr]">
           {/* Brand information */}
           <div>
-            <a href="#home" className="inline-block text-center">
-              <span className="block font-serif text-5xl leading-none tracking-[0.18em]">
-                CHATHU
-              </span>
-
-              <span className="mt-2 block text-[9px] tracking-[0.35em]">
-                WEDDING PLANNERS
-              </span>
+            <a href="#home" className="inline-block">
+              <Image
+                src="/images/branding/logo.png"
+                alt="Chathu Wedding Planners"
+                width={300}
+                height={150}
+                className="h-auto w-[180px] object-contain sm:w-[220px]"
+              />
             </a>
 
             <p className="mt-7 max-w-xs font-serif text-2xl italic leading-relaxed">

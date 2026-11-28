@@ -1,6 +1,14 @@
 
 @import "tailwindcss";
 
+@font-face {
+  font-family: "Anelyas";
+  src: url("/fonts/Anelyas-Demo.otf") format("opentype");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
 :root {
   color-scheme: light;
 
@@ -206,4 +214,10 @@ p {
   .elegant-link::after {
     transition: none;
   }
+}
+
+.font-logo {
+  font-family: "Anelyas", cursive;
+  font-weight: 400;
+  letter-spacing: 0;
 }

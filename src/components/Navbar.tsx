@@ -1,16 +1,12 @@
-
 "use client";
 
 import { useState, useEffect } from "react";
 import { Menu, X, ArrowUpRight } from "lucide-react";
-import {
-  motion,
-  AnimatePresence,
-  useReducedMotion,
-} from "motion/react";
+import { motion, AnimatePresence, useReducedMotion } from "motion/react";
 
 import { useActiveSection } from "@/hooks/useActiveSection";
 import { getWhatsAppUrl } from "@/data/site";
+import Image from "next/image";
 
 const navigation = [
   { name: "Home", href: "#home" },
@@ -22,9 +18,7 @@ const navigation = [
   { name: "Contact", href: "#contact" },
 ];
 
-const sectionIds = navigation.map((item) =>
-  item.href.slice(1)
-);
+const sectionIds = navigation.map((item) => item.href.slice(1));
 
 export default function Navbar() {
   const [menuOpen, setMenuOpen] = useState(false);
@@ -33,7 +27,7 @@ export default function Navbar() {
   const reduceMotion = useReducedMotion();
 
   const whatsappUrl = getWhatsAppUrl(
-    "Hello Chathu Wedding Planners! I would love to discuss my wedding requirements."
+    "Hello Chathu Wedding Planners! I would love to discuss my wedding requirements.",
   );
 
   // Close the mobile menu when Escape is pressed.
@@ -47,18 +41,13 @@ export default function Navbar() {
     window.addEventListener("keydown", handleKeyDown);
 
     return () => {
-      window.removeEventListener(
-        "keydown",
-        handleKeyDown
-      );
+      window.removeEventListener("keydown", handleKeyDown);
     };
   }, []);
 
   // Close the mobile menu when switching to desktop.
   useEffect(() => {
-    const mediaQuery = window.matchMedia(
-      "(min-width: 1280px)"
-    );
+    const mediaQuery = window.matchMedia("(min-width: 1280px)");
 
     function handleResize() {
       if (mediaQuery.matches) {
@@ -69,10 +58,7 @@ export default function Navbar() {
     mediaQuery.addEventListener("change", handleResize);
 
     return () => {
-      mediaQuery.removeEventListener(
-        "change",
-        handleResize
-      );
+      mediaQuery.removeEventListener("change", handleResize);
     };
   }, []);
 
@@ -83,15 +69,27 @@ export default function Navbar() {
         <a
           href="#home"
           onClick={() => setMenuOpen(false)}
-          className="shrink-0 text-center"
+          className="flex shrink-0 items-center gap-3"
         >
-          <span className="block font-serif text-3xl leading-none tracking-[0.18em]">
-            CHATHU
-          </span>
+          {/* Logo image */}
+          <Image
+            src="/images/branding/logo.png"
+            alt=""
+            width={60}
+            height={60}
+            className="h-10 w-10 object-contain sm:h-14 sm:w-14"
+          />
 
-          <span className="mt-1.5 block text-[8px] tracking-[0.28em]">
-            WEDDING PLANNERS
-          </span>
+          {/* Logo text */}
+          <div className="flex flex-col items-start">
+            <span className="font-logo block text-[36px] leading-none text-[#2f2927] sm:text-[42px]">
+              Chathu
+            </span>
+
+            <span className="mt-2 block whitespace-nowrap text-[9px] font-semibold uppercase tracking-[0.32em] text-[#a6816b]">
+              Wedding Planners
+            </span>
+          </div>
         </a>
 
         {/* Desktop navigation */}
@@ -100,16 +98,13 @@ export default function Navbar() {
           className="hidden items-center gap-6 xl:flex"
         >
           {navigation.map((item) => {
-            const isActive =
-              activeSection === item.href.slice(1);
+            const isActive = activeSection === item.href.slice(1);
 
             return (
               <a
                 key={item.name}
                 href={item.href}
-                aria-current={
-                  isActive ? "location" : undefined
-                }
+                aria-current={isActive ? "location" : undefined}
                 className={`elegant-link whitespace-nowrap text-[10px] font-medium uppercase tracking-[0.12em] transition-colors ${
                   isActive
                     ? "text-[#2f2927] after:scale-x-100"
@@ -136,13 +131,9 @@ export default function Navbar() {
         {/* Mobile menu toggle */}
         <button
           type="button"
-          onClick={() =>
-            setMenuOpen((previous) => !previous)
-          }
+          onClick={() => setMenuOpen((previous) => !previous)}
           aria-label={
-            menuOpen
-              ? "Close navigation menu"
-              : "Open navigation menu"
+            menuOpen ? "Close navigation menu" : "Open navigation menu"
           }
           aria-expanded={menuOpen}
           aria-controls="mobile-navigation"
@@ -181,17 +172,14 @@ export default function Navbar() {
             className="absolute inset-x-0 top-full max-h-[calc(100dvh-80px)] overflow-y-auto border-t border-[#2f2927]/10 bg-[#f8f3f0] px-6 pb-8 pt-4 shadow-xl xl:hidden"
           >
             {navigation.map((item) => {
-              const isActive =
-                activeSection === item.href.slice(1);
+              const isActive = activeSection === item.href.slice(1);
 
               return (
                 <a
                   key={item.name}
                   href={item.href}
                   onClick={() => setMenuOpen(false)}
-                  aria-current={
-                    isActive ? "location" : undefined
-                  }
+                  aria-current={isActive ? "location" : undefined}
                   className={`flex min-h-14 items-center justify-between border-b border-[#2f2927]/10 py-4 font-serif text-2xl transition-colors ${
                     isActive
                       ? "font-semibold text-[#2f2927]"
@@ -200,10 +188,7 @@ export default function Navbar() {
                 >
                   {item.name}
 
-                  <ArrowUpRight
-                    size={17}
-                    strokeWidth={1.3}
-                  />
+                  <ArrowUpRight size={17} strokeWidth={1.3} />
                 </a>
               );
             })}

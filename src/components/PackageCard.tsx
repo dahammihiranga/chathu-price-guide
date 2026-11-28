@@ -46,7 +46,7 @@ export default function PackageCard({
         duration: reduceMotion ? 0 : 0.7,
         delay: reduceMotion ? 0 : index * 0.15,
       }}
-      className="group flex h-full flex-col border border-[#f8f3f0]/20 bg-[#f8f3f0] p-7 text-[#2f2927] transition-shadow duration-500 hover:shadow-2xl lg:p-9"
+      className="group flex flex-col border border-[#f8f3f0]/20 bg-[#f8f3f0] p-7 text-[#2f2927] transition-shadow duration-500 hover:shadow-2xl lg:p-9 xl:min-h-[680px]"
     >
       {/* Package number and subtitle */}
       <div className="flex items-center justify-between gap-4 border-b border-[#2f2927]/15 pb-6">
@@ -65,104 +65,107 @@ export default function PackageCard({
       </h3>
 
       {/* Description */}
-      <p className="mt-5 text-[13px] leading-7 text-muted lg:min-h-[112px]">
+      <p className="mt-5 text-[13px] leading-7 text-muted">
         {weddingPackage.description}
       </p>
 
-      {/* Price */}
-      <div className="flex flex-wrap items-baseline gap-2">
-        <p className="mb-3 text-[9px] font-medium uppercase tracking-[0.25em] text-muted">
-          Your Investment
-        </p>
+      {/* Bottom section */}
+      <div className="mt-auto pt-10 lg:pt-16">
+        {/* Price */}
+        <div className="flex flex-col">
+          <p className="mb-3 text-[9px] font-medium uppercase tracking-[0.25em] text-muted">
+            Your Investment
+          </p>
 
-        {formattedPrice !== null ? (
-          <div className="flex items-baseline gap-2">
-            <span className="text-xs font-medium tracking-widest">
-              {weddingPackage.currency}
-            </span>
+          {formattedPrice !== null ? (
+            <div className="flex items-baseline gap-2">
+              <span className="text-xs font-medium tracking-widest">
+                {weddingPackage.currency}
+              </span>
 
-            <span className="font-serif text-4xl font-medium sm:text-5xl">
-              {formattedPrice}
-            </span>
-          </div>
-        ) : (
-          <p className="font-serif text-4xl font-medium">Upon Inquiry</p>
-        )}
-      </div>
-
-      {/* Expandable package inclusions */}
-      <div className="border-y border-[#2f2927]/15">
-        <button
-          type="button"
-          onClick={() => setExpanded((previous) => !previous)}
-          aria-expanded={expanded}
-          aria-controls={`${weddingPackage.id}-features`}
-          className="flex w-full items-center justify-between gap-4 py-5 text-left"
-        >
-          <span className="text-[10px] font-semibold uppercase tracking-[0.18em]">
-            What&apos;s Included
-          </span>
-
-          {expanded ? (
-            <Minus size={17} strokeWidth={1.5} />
+              <span className="font-serif text-4xl font-medium sm:text-5xl">
+                {formattedPrice}
+              </span>
+            </div>
           ) : (
-            <Plus size={17} strokeWidth={1.5} />
+            <p className="font-serif text-4xl font-medium">Upon Inquiry</p>
           )}
-        </button>
+        </div>
 
-        <AnimatePresence initial={false}>
-          {expanded && (
-            <motion.div
-              id={`${weddingPackage.id}-features`}
-              initial={{
-                height: 0,
-                opacity: 0,
-              }}
-              animate={{
-                height: "auto",
-                opacity: 1,
-              }}
-              exit={{
-                height: 0,
-                opacity: 0,
-              }}
-              transition={{
-                duration: reduceMotion ? 0 : 0.35,
-                ease: "easeInOut",
-              }}
-              className="overflow-hidden"
-            >
-              <ul className="space-y-4 pb-6 pt-1">
-                {weddingPackage.features.map((feature) => (
-                  <li key={feature} className="flex items-start gap-3">
-                    <Check
-                      size={15}
-                      strokeWidth={1.5}
-                      className="mt-1 shrink-0 text-[#2f2927]/60"
-                    />
+        {/* Expandable package inclusions */}
+        <div className="border-y border-[#2f2927]/15">
+          <button
+            type="button"
+            onClick={() => setExpanded((previous) => !previous)}
+            aria-expanded={expanded}
+            aria-controls={`${weddingPackage.id}-features`}
+            className="flex w-full items-center justify-between gap-4 py-5 text-left"
+          >
+            <span className="text-[10px] font-semibold uppercase tracking-[0.18em]">
+              What&apos;s Included
+            </span>
 
-                    <span className="text-xs leading-6 text-muted">
-                      {feature}
-                    </span>
-                  </li>
-                ))}
-              </ul>
-            </motion.div>
-          )}
-        </AnimatePresence>
-      </div>
+            {expanded ? (
+              <Minus size={17} strokeWidth={1.5} />
+            ) : (
+              <Plus size={17} strokeWidth={1.5} />
+            )}
+          </button>
 
-      {/* WhatsApp inquiry button */}
-      <div className="mt-auto pt-8">
-        <a
-          href={whatsappUrl}
-          target="_blank"
-          rel="noopener noreferrer"
-          className="luxury-button flex w-full items-center justify-between gap-3 border border-[#2f2927] px-4 py-4 text-[10px] font-medium uppercase tracking-[0.12em] transition-colors duration-300 hover:bg-[#2f2927] hover:text-[#f8f3f0]"
-        >
-          Enquire About This Package
-          <ArrowUpRight size={16} strokeWidth={1.5} className="shrink-0" />
-        </a>
+          <AnimatePresence initial={false}>
+            {expanded && (
+              <motion.div
+                id={`${weddingPackage.id}-features`}
+                initial={{
+                  height: 0,
+                  opacity: 0,
+                }}
+                animate={{
+                  height: "auto",
+                  opacity: 1,
+                }}
+                exit={{
+                  height: 0,
+                  opacity: 0,
+                }}
+                transition={{
+                  duration: reduceMotion ? 0 : 0.35,
+                  ease: "easeInOut",
+                }}
+                className="overflow-hidden"
+              >
+                <ul className="space-y-4 pb-6 pt-1">
+                  {weddingPackage.features.map((feature) => (
+                    <li key={feature} className="flex items-start gap-3">
+                      <Check
+                        size={15}
+                        strokeWidth={1.5}
+                        className="mt-1 shrink-0 text-[#2f2927]/60"
+                      />
+
+                      <span className="text-xs leading-6 text-muted">
+                        {feature}
+                      </span>
+                    </li>
+                  ))}
+                </ul>
+              </motion.div>
+            )}
+          </AnimatePresence>
+        </div>
+
+        {/* WhatsApp inquiry button */}
+        <div className="pt-8">
+          <a
+            href={whatsappUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="luxury-button flex w-full items-center justify-between gap-3 border border-[#2f2927] px-4 py-4 text-[10px] font-medium uppercase tracking-[0.12em] transition-colors duration-300 hover:bg-[#2f2927] hover:text-[#f8f3f0]"
+          >
+            Enquire About This Package
+            <ArrowUpRight size={16} strokeWidth={1.5} className="shrink-0" />
+          </a>
+        </div>
       </div>
     </motion.article>
   );

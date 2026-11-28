@@ -1,4 +1,3 @@
-
 export interface SpecialService {
   id: string;
   name: string;
@@ -9,11 +8,11 @@ export interface SpecialService {
 
 export const specialServices: SpecialService[] = [
   {
-    id: "bride-to-be",
-    name: "Bride-to-Be Planning",
+    id: "preshoot",
+    name: "Pre-shoot Planning",
     description:
-      "A beautiful celebration filled with laughter, love and unforgettable memories before your big day.",
-    image: "/images/services/bride-to-be.png",
+      "Beautifully organized pre-wedding experiences that capture your love story in the most meaningful way.",
+    image: "/images/services/preshoot.png",
     priceLabel: "Customized Pricing",
   },
   {
@@ -25,19 +24,20 @@ export const specialServices: SpecialService[] = [
     priceLabel: "Customized Pricing",
   },
   {
+    id: "bride-to-be",
+    name: "Bride-to-Be Planning",
+    description:
+      "A beautiful celebration filled with laughter, love and unforgettable memories before your big day.",
+    image: "/images/services/bride-to-be.png",
+    priceLabel: "Customized Pricing",
+  },
+
+  {
     id: "special-events",
     name: "Special Events",
     description:
       "From gender reveals and birthday celebrations to intimate gatherings, we bring your special moments to life.",
     image: "/images/services/special-events.png",
-    priceLabel: "Customized Pricing",
-  },
-  {
-    id: "preshoot",
-    name: "Pre-shoot Planning",
-    description:
-      "Beautifully organized pre-wedding experiences that capture your love story in the most meaningful way.",
-    image: "/images/services/preshoot.png",
     priceLabel: "Customized Pricing",
   },
 ];

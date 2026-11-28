@@ -11,9 +11,9 @@ export const siteConfig = {
   website: "https://chathuweddingplanners.com/",
 
   social: {
-    facebook: "",
-    instagram: "",
-    tiktok: "",
+    facebook: "https://www.facebook.com/chathuweddingplanners/",
+    instagram: "https://www.instagram.com/chathu_wedding_planners/",
+    tiktok: "https://www.tiktok.com/@chathu_wedding_planners",
   },
 };
 

@@ -18,7 +18,7 @@ export const weddingPackages: WeddingPackage[] = [
     subtitle: "The Complete Experience",
     description:
       "From your very first ideas to your final farewell, we thoughtfully bring every detail of your dream wedding together.",
-    price: null,
+    price: 220000,
     currency: "LKR",
     features: [
       "Complete wedding planning and management",
@@ -41,7 +41,7 @@ export const weddingPackages: WeddingPackage[] = [
     subtitle: "The Finishing Touches",
     description:
       "Already started planning your wedding? Let us bring the remaining pieces together for a beautifully organized celebration.",
-    price: 220000,
+    price: 150000,
     currency: "LKR",
     features: [
       "Review of existing wedding arrangements",
@@ -61,7 +61,7 @@ export const weddingPackages: WeddingPackage[] = [
     subtitle: "Enjoy Every Moment",
     description:
       "Be fully present on the most beautiful day of your life while our team takes care of every responsibility.",
-    price: 110000,
+    price: 60000,
     currency: "LKR",
     features: [
       "Final week wedding planning discussion",
@@ -77,4 +77,26 @@ export const weddingPackages: WeddingPackage[] = [
       "Complete wedding day management",
     ],
   },
+  {
+  id: "wedding-agenda-making",
+  number: "04",
+  name: "Wedding Agenda Making",
+  subtitle: "Every moment, perfectly timed.",
+  description:
+    "Planning your own wedding? We'll create a personalized wedding day agenda to ensure every moment flows smoothly.",
+  price: 20000,
+  currency: "LKR",
+  features: [
+    "Initial consultation to understand your wedding requirements",
+    "Customized and detailed wedding day agenda",
+    "Bride and groom preparation timeline",
+    "Photography and videography timeline",
+    "Poruwa ceremony and marriage registration scheduling",
+    "Couple entrances and reception event scheduling",
+    "Cake cutting, speeches and entertainment scheduling",
+    "Vendor arrival and preparation time allocation",
+    "Final agenda review and necessary adjustments",
+    "Finalized digital wedding agenda",
+  ],
+},
 ];

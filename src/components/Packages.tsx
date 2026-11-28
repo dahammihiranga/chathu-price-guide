@@ -1,10 +1,6 @@
-
 "use client";
 
-import {
-  motion,
-  useReducedMotion,
-} from "motion/react";
+import { motion, useReducedMotion } from "motion/react";
 
 import PackageCard from "@/components/PackageCard";
 import { weddingPackages } from "@/data/packages";
@@ -43,22 +39,19 @@ export default function Packages() {
 
           <h2 className="font-serif text-5xl font-light leading-tight md:text-7xl lg:text-8xl">
             Find your perfect
-            <span className="block italic">
-              experience.
-            </span>
+            <span className="block italic">experience.</span>
           </h2>
 
           <div className="mx-auto my-8 h-px w-16 bg-[#f8f3f0]/30" />
 
           <p className="mx-auto max-w-xl text-sm leading-8 text-[#f8f3f0]/70">
-            Three thoughtfully curated wedding planning
-            experiences, designed to bring your dream
-            celebration to life.
+            Four thoughtfully curated wedding planning experiences, designed to
+            bring your dream celebration to life.
           </p>
         </motion.div>
 
         {/* Package cards */}
-        <div className="grid grid-cols-1 items-start gap-6 lg:grid-cols-3 lg:gap-5 xl:gap-8">
+        <div className="grid grid-cols-1 items-start gap-6 md:grid-cols-2 xl:grid-cols-4">
           {weddingPackages.map((weddingPackage, index) => (
             <PackageCard
               key={weddingPackage.id}
@@ -87,9 +80,8 @@ export default function Packages() {
           </p>
 
           <p className="mt-6 text-xs leading-7 text-[#f8f3f0]/60">
-            All package investments are for wedding planning
-            and coordination services. Third-party vendor
-            services are quoted separately.
+            All package investments are for wedding planning and coordination
+            services. Third-party vendor services are quoted separately.
           </p>
         </motion.div>
       </div>
