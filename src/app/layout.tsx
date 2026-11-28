@@ -22,7 +22,7 @@ const montserrat = Montserrat({
 });
 
 export const metadata: Metadata = {
-  title: "Exclusive Price Guide | Chathu Wedding Planners",
+  title: "Price Guide | Chathu Wedding Planners",
   description:
     "Discover our exclusive wedding planning packages and services.",
   robots: {
