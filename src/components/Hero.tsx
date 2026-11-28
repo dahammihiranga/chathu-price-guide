@@ -51,7 +51,7 @@ export default function Hero() {
         className="relative z-10 mx-auto w-full max-w-7xl px-6 py-24 text-center text-[#f8f3f0]"
       >
         <p className="mb-8 text-[10px] font-medium uppercase tracking-[0.35em] md:text-xs">
-          The Exclusive Investment Guide
+          The Exclusive Price Guide
         </p>
 
         <div className="mx-auto mb-8 h-12 w-px bg-background/60" />
