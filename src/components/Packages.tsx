@@ -3,10 +3,29 @@
 import { motion, useReducedMotion } from "motion/react";
 
 import PackageCard from "@/components/PackageCard";
-import { weddingPackages } from "@/data/packages";
+import { useEffect, useState } from "react";
+import type { WeddingPackage } from "@/data/packages";
 
 export default function Packages() {
   const reduceMotion = useReducedMotion();
+  const [weddingPackages, setPackages] = useState<WeddingPackage[] | null>(
+    null,
+  );
+  const [error, setError] = useState(false);
+  useEffect(() => {
+    const controller = new AbortController();
+    fetch("/api/packages", { cache: "no-store", signal: controller.signal })
+      .then(async (response) => {
+        if (!response.ok) throw new Error("Unable to load packages");
+        const data = await response.json();
+        if (!Array.isArray(data.packages)) throw new Error("Invalid response");
+        setPackages(data.packages);
+      })
+      .catch(() => {
+        if (!controller.signal.aborted) setError(true);
+      });
+    return () => controller.abort();
+  }, []);
 
   return (
     <section
@@ -45,14 +64,30 @@ export default function Packages() {
           <div className="mx-auto my-8 h-px w-16 bg-[#f8f3f0]/30" />
 
           <p className="mx-auto max-w-xl text-sm leading-8 text-[#f8f3f0]/70">
-            Four thoughtfully curated wedding planning experiences, designed to
-            bring your dream celebration to life.
+            Thoughtfully curated wedding planning experiences, designed to bring
+            your dream celebration to life.
           </p>
         </motion.div>
 
+        {error && (
+          <p role="alert" className="text-center">
+            Package prices are temporarily unavailable. Please contact us for
+            details.
+          </p>
+        )}
+        {!error && weddingPackages === null && (
+          <p role="status" className="text-center">
+            Loading packages…
+          </p>
+        )}
+        {weddingPackages?.length === 0 && (
+          <p className="text-center">
+            Please contact us for our current packages.
+          </p>
+        )}
         {/* Package cards */}
         <div className="grid grid-cols-1 items-start gap-6 md:grid-cols-2 xl:grid-cols-4">
-          {weddingPackages.map((weddingPackage, index) => (
+          {weddingPackages?.map((weddingPackage, index) => (
             <PackageCard
               key={weddingPackage.id}
               weddingPackage={weddingPackage}

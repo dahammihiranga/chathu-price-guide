@@ -6,6 +6,7 @@ export interface WeddingPackage {
   subtitle: string;
   description: string;
   price: number | null;
+  offer_price?: number | null;
   currency: string;
   features: string[];
 }

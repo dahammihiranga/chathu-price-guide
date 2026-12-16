@@ -24,6 +24,16 @@ export default function PackageCard({
       ? new Intl.NumberFormat("en-LK").format(weddingPackage.price)
       : null;
 
+  const offer = weddingPackage.offer_price;
+  const hasOffer =
+    formattedPrice !== null &&
+    typeof offer === "number" &&
+    offer >= 0 &&
+    offer < weddingPackage.price!;
+  const displayedPrice = hasOffer
+    ? new Intl.NumberFormat("en-LK").format(offer!)
+    : formattedPrice;
+
   const whatsappUrl = getWhatsAppUrl(
     `Hello Chathu Wedding Planners! I would love to know more about your ${weddingPackage.name} package and discuss my wedding requirements.`,
   );
@@ -77,6 +87,11 @@ export default function PackageCard({
             Your Investment
           </p>
 
+          {hasOffer && (
+            <p className="mb-2 text-sm text-muted line-through">
+              {weddingPackage.currency} {formattedPrice}
+            </p>
+          )}
           {formattedPrice !== null ? (
             <div className="flex items-baseline gap-2">
               <span className="text-xs font-medium tracking-widest">
@@ -84,7 +99,7 @@ export default function PackageCard({
               </span>
 
               <span className="font-serif text-4xl font-medium sm:text-5xl">
-                {formattedPrice}
+                {displayedPrice}
               </span>
             </div>
           ) : (
