@@ -13,10 +13,12 @@ import Footer from "@/components/Footer";
 import FloatingWhatsApp from "@/components/FloatingWhatsApp";
 import PageEntrance from "@/components/PageEntrance";
 import ScrollProgress from "@/components/ScrollProgress";
+import PriceGuideAccessGuard from "@/components/PriceGuideAccessGuard";
 
 export default function Home() {
   return (
     <>
+      <PriceGuideAccessGuard />
       <PageEntrance />
 
       <a
