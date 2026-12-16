@@ -86,7 +86,7 @@ export default function Navbar() {
               Chathu
             </span>
 
-            <span className="mt-2 block whitespace-nowrap text-[9px] font-semibold uppercase tracking-[0.32em] text-[#a6816b]">
+            <span className="block whitespace-nowrap text-[9px] font-semibold uppercase tracking-[0.32em] text-[#a6816b]">
               Wedding Planners
             </span>
           </div>
