@@ -1,5 +1,8 @@
 import { NextRequest, NextResponse } from "next/server";
-import { ACCESS_COOKIE, PRIVATE_HEADERS, readAccessSession } from "@/lib/priceGuideSession";
+import {
+  PRIVATE_HEADERS,
+  readRequestAccessSession,
+} from "@/lib/priceGuideSession";
 
 export function proxy(request: NextRequest) {
   const path = request.nextUrl.pathname;
@@ -15,7 +18,7 @@ export function proxy(request: NextRequest) {
     return response;
   }
 
-  const session = readAccessSession(request.cookies.get(ACCESS_COOKIE)?.value);
+  const session = readRequestAccessSession(request);
   if (!session) {
     if (path.startsWith("/api/")) {
       return NextResponse.json({ error: "Access expired or missing" }, {

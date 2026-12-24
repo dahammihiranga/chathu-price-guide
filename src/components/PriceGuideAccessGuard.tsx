@@ -16,10 +16,19 @@ export default function PriceGuideAccessGuard() {
       checking = true;
       const start = performance.now();
       try {
-        const response = await fetch("/api/access", {
-          cache: "no-store",
-          signal: AbortSignal.timeout(8000),
-        });
+        const guide = new URLSearchParams(
+  window.location.search
+).get("guide");
+
+const accessUrl =
+  guide !== null
+    ? `/api/access?guide=${encodeURIComponent(guide)}`
+    : "/api/access";
+
+const response = await fetch(accessUrl, {
+  cache: "no-store",
+  signal: AbortSignal.timeout(8000),
+});
         if (disposed) return;
         if (!response.ok) { expire(); return; }
         const { remainingMs } = await response.json();

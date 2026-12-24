@@ -1,6 +1,10 @@
 import { NextRequest, NextResponse } from "next/server";
 import {
-  ACCESS_COOKIE, PRIVATE_HEADERS, createAccessSession, readAccessSession,
+  PRIVATE_HEADERS,
+  createAccessSession,
+  readRequestAccessSession,
+  accessCookieName,
+  type Session,
 } from "@/lib/priceGuideSession";
 
 function reply(data: object, status = 200) {
@@ -8,7 +12,7 @@ function reply(data: object, status = 200) {
 }
 
 export async function GET(request: NextRequest) {
-  const session = readAccessSession(request.cookies.get(ACCESS_COOKIE)?.value);
+  const session = readRequestAccessSession(request);
   if (!session) return reply({ error: "Access expired or missing" }, 401);
   return reply({
     remainingMs: session.expiresAt * 1000 - Date.now(),
@@ -27,28 +31,59 @@ export async function POST(request: NextRequest) {
     }
     const base = process.env.PRICE_GUIDE_BACKEND_URL;
     const key = process.env.PRICE_GUIDE_READ_KEY;
-    if (!base || !key || !process.env.PRICE_GUIDE_SESSION_SECRET ||
-        process.env.PRICE_GUIDE_SESSION_SECRET.length < 32) {
+    if (
+      !base ||
+      !key ||
+      !process.env.PRICE_GUIDE_SESSION_SECRET ||
+      process.env.PRICE_GUIDE_SESSION_SECRET.length < 32
+    ) {
       throw new Error("Missing server configuration");
     }
     const upstream = await fetch(
       new URL("/api/price-guide-access?action=activate", base),
       {
         method: "POST",
-        headers: { "Content-Type": "application/json", "X-Price-Guide-Key": key },
+        headers: {
+          "Content-Type": "application/json",
+          "X-Price-Guide-Key": key,
+        },
         body: JSON.stringify({ token }),
         cache: "no-store",
         signal: AbortSignal.timeout(8000),
       },
     );
-    if (upstream.status === 403) return reply({ error: "Invalid or expired link" }, 403);
+    if (upstream.status === 403)
+      return reply({ error: "Invalid or expired link" }, 403);
     if (!upstream.ok) throw new Error("Access service unavailable");
     const grant = await upstream.json();
-    const session = { kind: grant.kind, expiresAt: grant.expires_at };
+
+    if (grant.kind !== "client" && grant.kind !== "admin") {
+      throw new Error("Invalid grant");
+    }
+
+    const session: Session =
+      grant.kind === "client"
+        ? {
+            kind: "client",
+            expiresAt: grant.expires_at,
+            snapshotId: grant.snapshot_id,
+          }
+        : {
+            kind: "admin",
+            expiresAt: grant.expires_at,
+            snapshotId: null,
+          };
+
     const value = createAccessSession(session);
+
     const ttl = session.expiresAt - Math.floor(Date.now() / 1000);
-    const response = reply({ success: true });
-    response.cookies.set(ACCESS_COOKIE, value, {
+
+    const response = reply({
+      success: true,
+      snapshotId: session.snapshotId,
+    });
+
+    response.cookies.set(accessCookieName(session.snapshotId), value, {
       httpOnly: true,
       secure: process.env.NODE_ENV === "production",
       sameSite: "lax",

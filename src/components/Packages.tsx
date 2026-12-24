@@ -14,9 +14,27 @@ export default function Packages() {
   const [error, setError] = useState(false);
   useEffect(() => {
     const controller = new AbortController();
-    fetch("/api/packages", { cache: "no-store", signal: controller.signal })
+
+    const guide = new URLSearchParams(window.location.search).get("guide");
+
+    const packagesUrl =
+      guide !== null
+        ? `/api/packages?guide=${encodeURIComponent(guide)}`
+        : "/api/packages";
+
+    fetch(packagesUrl, {
+      cache: "no-store",
+      signal: controller.signal,
+    })
       .then(async (response) => {
-        if (!response.ok) throw new Error("Unable to load packages");
+        if (response.status === 401 || response.status === 403) {
+          window.location.replace("/expired");
+          return;
+        }
+
+        if (!response.ok) {
+          throw new Error("Unable to load packages");
+        }
         const data = await response.json();
         if (!Array.isArray(data.packages)) throw new Error("Invalid response");
         setPackages(data.packages);
